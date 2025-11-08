@@ -1,0 +1,37 @@
+# 模型配置
+model:
+  d_model: 128           # 模型维度
+  nhead: 4               # 注意力头数
+  num_encoder_layers: 2  # 编码器层数
+  num_decoder_layers: 2  # 解码器层数
+  dim_feedforward: 512   # 前馈网络维度
+  dropout: 0.3           # 丢弃率
+  max_seq_length: 64     # 最大序列长度
+  max_src_len: 64    # 源文本最大长度
+  max_tgt_len: 64    # 目标文本最大长度
+  vocab_size: 8000   # 分词器词汇表大小
+
+# 训练配置
+training:
+  batch_size: 64         # 批次大小
+  epochs: 10             # 训练轮数
+  learning_rate: 1e-4    # 学习率
+  betas: [0.9, 0.98]     # Adam优化器的beta参数
+  eps: 1e-9              # Adam优化器的epsilon参数
+  weight_decay: 0.01     # 权重衰减
+  gradient_clip: 1.0     # 梯度裁剪阈值
+  warmup_steps: 4000     # 学习率预热步数
+
+# 数据配置
+data:
+  local_data_dir: "./data"  # 本地数据集目录
+  work_dir: "./models/spm"  # 分词器模型保存路径
+  source_lang: "de"         # 源语言（德语）- 根据您的数据集修改
+  target_lang: "en"         # 目标语言（英语）
+  
+# 系统配置
+system:
+  seed: 42               # 随机种子
+  device: "cuda"         # 训练设备
+  save_dir: "./checkpoints"  # 模型保存目录
+  log_dir: "./logs"          # 日志保存目录
